@@ -1,4 +1,4 @@
-package me.vehbi.loopsandarrays.math;
+package me.vehbi.loopsandarrays.util.math;
 import java.util.ArrayList;
 
 public final class PrimeUtil {
