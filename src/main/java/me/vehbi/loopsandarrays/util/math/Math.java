@@ -121,7 +121,7 @@ public class Math {
             case REDUCED_IMPROPER:
                 return String.format("%s/%s", a / Math.gcd(a, b), b / Math.gcd(a, b));
             case REDUCED_PROPER:
-                StringBuffer out = new StringBuffer();
+                StringBuilder out = new StringBuilder();
                 if (a / b != 0) {
                     out.append(a / b);
                     out.append(" ");
@@ -129,7 +129,7 @@ public class Math {
                 out.append(Math.divide(a % b, b, DivideMethod.REDUCED_IMPROPER));
                 return out.toString();
             default:
-                return "Invalid method";
+                throw new IllegalArgumentException("Invalid `method` argument");
         }
     }
 

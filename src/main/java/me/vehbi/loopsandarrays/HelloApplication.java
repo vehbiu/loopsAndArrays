@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import me.vehbi.loopsandarrays.util.cipher.AtBash;
 import me.vehbi.loopsandarrays.util.cipher.Ceaser;
 import me.vehbi.loopsandarrays.util.math.Math;
 
@@ -113,6 +114,25 @@ public class HelloApplication extends Application {
         assert Ceaser.decode("Vguv", 2).equals("Test");
         assert Ceaser.decode("Whvw", 3).equals("Test");
         assert Ceaser.decode("Sdrs", -1).equals("Test");
+
+        /* 3c - Encode AtBash */
+        String[][] toCheckAtbash = new String[][] {
+                {"Test", "Gvhg"}, {"one two three four", "lmv gdl gsivv ulfi"}
+        };
+        for (String[] checking : toCheckAtbash) {
+            /* Check Encoding */
+            System.out.printf("Checking if AtBash.encode('%s') == '%s'", checking[0], checking[1]);
+            String result = AtBash.encode(checking[0]);
+            System.out.println(" - " + result.equals(checking[1]));
+            assert result.equals(checking[1]);
+
+            /* Check decoding - other way around */
+            System.out.printf("Checking if AtBash.decode('%s') == '%s'", checking[1], checking[0]);
+            String res = AtBash.decode(checking[1]);
+            System.out.println(" - " + res.equals(checking[0]));
+            assert res.equals(checking[0]);
+        }
+
 
 
     }

@@ -3,7 +3,7 @@ package me.vehbi.loopsandarrays.util.cipher;
 public final class Ceaser {
     private final static String ALPHABET = "abcdefghijklmnopqrstuvwxyz";
     public static String encode(String data, int offset) {
-        StringBuffer encoded = new StringBuffer();
+        StringBuilder encoded = new StringBuilder();
         for (char c : data.toCharArray()) {
             int index = ALPHABET.indexOf(Character.toLowerCase(c));
             if (index == -1) {
