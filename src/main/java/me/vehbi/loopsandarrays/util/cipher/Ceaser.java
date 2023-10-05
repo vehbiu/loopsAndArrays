@@ -11,9 +11,6 @@ public final class Ceaser {
                 continue;
             }
             int newIndex = (index + offset) % ALPHABET.length();
-//            encoded.append(
-//                    ALPHABET.charAt(newIndex)
-//            );
             encoded.append(
                     Character.isUpperCase(c) ?
                             Character.toUpperCase(ALPHABET.charAt(newIndex)) :

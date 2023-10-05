@@ -1,24 +1,41 @@
 package me.vehbi.loopsandarrays.util.math;
-
 import me.vehbi.loopsandarrays.util.ArrayUtil;
-
 import java.util.ArrayList;
 
 public class Math {
+
     /**
-     * Returns the numbers that multiply to the given number, if whole
+     * Returns the multiples of given number
      * @param num The number to get the multiples of
+     * @param max The maximum number to check
      * @return An array of numbers that multiply to the given number
      */
-    public static ArrayList<Integer> getMultiplesOf(int num) {
-        ArrayList<Integer> multiples = new ArrayList<>();
-        for (int i = 1; i <= num; i++) {
-            if (num % i == 0) {
-                multiples.add(i);
-            }
+    public static int[] getMultiplesOf(int num, int max) {
+        if (num < 1) return new int[0];
+//        if (num < 1) throw new IllegalArgumentException("num must be greater than 0");
+        int[] multiples = new int[max];
+        for (int i = 1; i <= max; i++) {
+            multiples[i- 1] = num * i;
         }
         return multiples;
     };
+
+//    /**
+//     * Returns the numbers that multiply to the given number, if whole
+//     * @param num The number to get the multiples of
+//     * @return An array of numbers that multiply to the given number
+//     */
+//    public static ArrayList<Integer> getMultiplesOf(int num) {
+//        ArrayList<Integer> multiples = new ArrayList<>();
+//        for (int i = 1; i <= num; i++) {
+//            if (num % i == 0) {
+//                multiples.add(i);
+//            }
+//        }
+//        return multiples;
+//    };
+
+
     /**
      *  Check if a number is even
      * @param num number to check
@@ -42,6 +59,7 @@ public class Math {
     * @return factorial of the number, -1 if invalid
      */
     public static int getFactorial(int num) {
+        if (num == 0) return 1;
         if (num < 1) return -1;
         int factorial = 1;
         for (int i = 1; i <= num; i++) {
@@ -83,18 +101,18 @@ public class Math {
         return a % b == 0;
     }
 
-    /**
-     * Give a/b in decimal form
-     * @param a First number
-     * @param b Second number
-     * @return output decimal
-     */
-    public static float decimalFormOf(int a, int b) {
-        return (float) a / b;
-    }
+//    /**
+//     * Give a/b in decimal form
+//     * @param a First number
+//     * @param b Second number
+//     * @return output decimal
+//     */
+//    public static float decimalFormOf(int a, int b) {
+//        return (float) a / b;
+//    }
 
     /**
-     * Get the GCD of numbers `a` and `b`b
+     * Get the GCD of numbers `a` and `b`
      * @param a First number
      * @param b Second number
      * @return The GCD
