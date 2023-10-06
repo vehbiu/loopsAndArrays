@@ -98,6 +98,8 @@ public class Math {
      * @return true if divisible, false otherwise
      */
     public static boolean isDivisible(int a, int b) {
+//        if (b == 0) throw new IllegalArgumentException("b cannot be 0");
+        if (b == 0) return false;
         return a % b == 0;
     }
 

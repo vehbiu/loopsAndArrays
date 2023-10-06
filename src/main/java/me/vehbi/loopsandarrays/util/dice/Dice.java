@@ -16,5 +16,26 @@ public final class Dice {
 //        return IntStream.of(sums).sum();
     }
 
+    public static record MaxMinAvg(int max, int min, double avg) {}
+
+    public static MaxMinAvg getMaxMinAvgOfGetSumsOfDie(int faces, int dice, int rolls) {
+        int[] sums = getSumsOfDie(faces, dice, rolls);
+        /*
+         * You probably don't want me using this, sadly
+         * int max = IntStream.of(sums).max().getAsInt();
+         * int min = IntStream.of(sums).min().getAsInt();
+         * double avg = IntStream.of(sums).average().getAsDouble();
+         */
+        int max = sums[0];
+        int min = sums[0];
+        double avg = 0;
+        for (int sum : sums) {
+            if (sum > max) max = sum;
+            if (sum < min) min = sum;
+            avg += sum;
+        }
+        avg /= sums.length;
+        return new MaxMinAvg(max, min, avg);
+    }
 
 }
