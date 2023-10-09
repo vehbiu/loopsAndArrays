@@ -4,12 +4,8 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import me.vehbi.loopsandarrays.util.cipher.AtBash;
-import me.vehbi.loopsandarrays.util.cipher.Ceaser;
-import me.vehbi.loopsandarrays.util.math.Math;
 
 import java.io.IOException;
-import java.util.ArrayList;
 
 public class HelloApplication extends Application {
     public static void test() {

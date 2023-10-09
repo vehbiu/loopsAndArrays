@@ -3,9 +3,12 @@ package me.vehbi.loopsandarrays;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.text.Text;
+import me.vehbi.loopsandarrays.util.cipher.AtBash;
+import me.vehbi.loopsandarrays.util.cipher.Caesar;
 import me.vehbi.loopsandarrays.util.math.Math;
 
 import java.util.Arrays;
@@ -30,6 +33,21 @@ public class HelloController {
     public TextField divideNum1;
     public TextField divideNum2;
     public Text divideResult;
+    public TextField gcfNum;
+    public Text gcfResult;
+    public TextField gcfNum2;
+    public TextField caesarEncodeData;
+    public TextField caesarEncodeShift;
+    public Text caesarEncodeResult;
+    public TextField caesarDecodeShift;
+    public TextField caesarDecodeData;
+    public Text caesarDecodeResult;
+    public ListView<String> caesarEncodeAllList;
+    public TextField caesarEncodeAllText;
+    public TextField atbashEncodeData;
+    public Text atbashEncodeResult;
+    public TextField atbashDecodeData;
+    public Text atbashDecodeResult;
     @FXML
     private Label welcomeText;
 
@@ -125,6 +143,67 @@ public class HelloController {
             divideResult.setText(String.valueOf(Math.divide(n1, n2, Math.DivideMethod.REDUCED_IMPROPER)));
         } catch (Exception e) {
             divideResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    public void runGcf(KeyEvent keyEvent) {
+        try {
+            int n1 = Integer.parseInt(gcfNum.getText());
+            int n2 = Integer.parseInt(gcfNum2.getText());
+            gcfResult.setText(String.valueOf(Math.gcd(n1, n2)));
+        } catch (Exception e) {
+            gcfResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    public void runCaesarEncode(KeyEvent keyEvent) {
+        try {
+            String data = caesarEncodeData.getText();
+            int shift = Integer.parseInt(caesarEncodeShift.getText());
+            caesarEncodeResult.setText(Caesar.encode(data, shift));
+        } catch (Exception e) {
+            caesarEncodeResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    public void runCaesarDecode(KeyEvent keyEvent) {
+        try {
+            String data = caesarDecodeData.getText();
+            int shift = Integer.parseInt(caesarDecodeShift.getText());
+            caesarDecodeResult.setText(Caesar.decode(data, shift));
+        } catch (Exception e) {
+            caesarDecodeResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    public void runCaesarEncodeAll(KeyEvent keyEvent) {
+        try {
+            String data = caesarEncodeAllText.getText();
+            caesarEncodeAllList.getItems().clear();
+            for (int i = 0; i < 26; i++) {
+                caesarEncodeAllList.getItems().add(String.format(
+                        "%s - %s", i, Caesar.encode(data, i)));
+            }
+        } catch (Exception e) {
+            caesarEncodeAllList.getItems().add(e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    public void runAtbashDecode(KeyEvent keyEvent) {
+        try {
+            String data = atbashDecodeData.getText();
+            atbashDecodeResult.setText(AtBash.decode(data));
+        } catch (Exception e) {
+            atbashDecodeResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    public void runAtbashEncode(KeyEvent keyEvent) {
+        try {
+            String data = atbashEncodeData.getText();
+            atbashEncodeResult.setText(AtBash.encode(data));
+        } catch (Exception e) {
+            atbashEncodeResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
         }
     }
 }
