@@ -11,6 +11,7 @@ public final class Caesar {
                 continue;
             }
             int newIndex = (index + offset) % ALPHABET.length();
+
             if (newIndex < 0) {
                 newIndex += ALPHABET.length();
             }

@@ -6,6 +6,7 @@
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Text?>
 
 <TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.vehbi.loopsandarrays.HelloController">
@@ -14,22 +15,22 @@
       <content>
         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                <children>
-                  <TextField fx:id="getMultiplesOfNum" layoutX="128.0" layoutY="44.0" onKeyReleased="#runMultiplesOf" prefHeight="25.0" prefWidth="56.0" promptText="num" />
-                  <Text fx:id="multiplesOfResult" layoutX="271.0" layoutY="61.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
-                  <Text layoutX="9.0" layoutY="61.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Math.getMultiplesOf" />
-                  <TextField fx:id="getMultiplesOfMax" layoutX="189.0" layoutY="44.0" onKeyReleased="#runMultiplesOf" prefHeight="25.0" prefWidth="56.0" promptText="max" />
-                  <Text layoutX="6.0" layoutY="119.0" strokeType="OUTSIDE" strokeWidth="0.0" text="isEven" />
-                  <TextField fx:id="isEvenNum" layoutX="43.0" layoutY="102.0" onKeyReleased="#runIsEven" prefHeight="25.0" prefWidth="59.0" promptText="num" />
-                  <Text fx:id="isEvenResult" layoutX="103.0" layoutY="118.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
-                  <Text layoutX="210.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="isOdd" />
-                  <TextField fx:id="isOddNum" layoutX="247.0" layoutY="103.0" onKeyReleased="#runIsOdd" prefHeight="25.0" prefWidth="59.0" promptText="num" />
-                  <Text fx:id="isOddResult" layoutX="307.0" layoutY="119.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
-                  <Text layoutX="11.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="getFactorial" />
-                  <Text layoutX="12.0" layoutY="223.0" strokeType="OUTSIDE" strokeWidth="0.0" text="getPrimeFactors" />
-                  <TextField fx:id="getFactorialNum" layoutX="76.0" layoutY="144.0" onKeyReleased="#runGetFactorial" prefHeight="25.0" prefWidth="59.0" promptText="num" />
-                  <TextField fx:id="getPrimeFactorsNum" layoutX="106.0" layoutY="206.0" onKeyReleased="#runGetPrimeFactors" prefHeight="25.0" prefWidth="59.0" promptText="num" />
-                  <Text fx:id="getFactorialResult" layoutX="149.0" layoutY="161.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
-                  <Text fx:id="getPrimeFactorsResult" layoutX="173.0" layoutY="223.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
+                  <TextField fx:id="getMultiplesOfNum" layoutX="105.0" layoutY="45.0" onKeyReleased="#runMultiplesOf" prefHeight="25.0" prefWidth="56.0" promptText="num" />
+                  <Text fx:id="multiplesOfResult" layoutX="270.0" layoutY="61.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
+                  <Text layoutX="9.0" layoutY="61.0" strokeType="OUTSIDE" strokeWidth="0.0" text="getMultiples" />
+                  <TextField fx:id="getMultiplesOfMax" layoutX="167.0" layoutY="45.0" onKeyReleased="#runMultiplesOf" prefHeight="25.0" prefWidth="56.0" promptText="max" />
+                  <Text layoutX="12.0" layoutY="106.0" strokeType="OUTSIDE" strokeWidth="0.0" text="isEven" />
+                  <TextField fx:id="isEvenNum" layoutX="105.0" layoutY="90.0" onKeyReleased="#runIsEven" prefHeight="25.0" prefWidth="59.0" promptText="num" />
+                  <Text fx:id="isEvenResult" layoutX="270.0" layoutY="105.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
+                  <Text layoutX="14.0" layoutY="166.0" strokeType="OUTSIDE" strokeWidth="0.0" text="isOdd" />
+                  <TextField fx:id="isOddNum" layoutX="105.0" layoutY="150.0" onKeyReleased="#runIsOdd" prefHeight="25.0" prefWidth="59.0" promptText="num" />
+                  <Text fx:id="isOddResult" layoutX="270.0" layoutY="165.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
+                  <Text layoutX="15.0" layoutY="218.0" strokeType="OUTSIDE" strokeWidth="0.0" text="getFactorial" />
+                  <Text layoutX="16.0" layoutY="280.0" strokeType="OUTSIDE" strokeWidth="0.0" text="getPrimeFactors" />
+                  <TextField fx:id="getFactorialNum" layoutX="105.0" layoutY="200.0" onKeyReleased="#runGetFactorial" prefHeight="25.0" prefWidth="59.0" promptText="num" />
+                  <TextField fx:id="getPrimeFactorsNum" layoutX="105.0" layoutY="260.0" onKeyReleased="#runGetPrimeFactors" prefHeight="25.0" prefWidth="59.0" promptText="num" />
+                  <Text fx:id="getFactorialResult" layoutX="270.0" layoutY="218.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
+                  <Text fx:id="getPrimeFactorsResult" layoutX="270.0" layoutY="279.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
                </children></AnchorPane>
       </content>
     </Tab>
@@ -69,6 +70,7 @@
                   <Text fx:id="caesarDecodeResult" layoutX="296.0" layoutY="64.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
                   <ListView fx:id="caesarEncodeAllList" layoutX="37.0" layoutY="127.0" prefHeight="200.0" prefWidth="547.0" />
                   <TextField fx:id="caesarEncodeAllText" layoutX="203.0" layoutY="102.0" onKeyReleased="#runCaesarEncodeAll" />
+                  <Text layoutX="74.0" layoutY="119.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Search all 26 offsets" />
                </children>
             </AnchorPane>
          </content>
@@ -84,6 +86,56 @@
                   <Text layoutX="14.0" layoutY="64.0" strokeType="OUTSIDE" strokeWidth="0.0" text="AtBash Decode" />
                   <Text fx:id="atbashDecodeResult" layoutX="296.0" layoutY="64.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
                   <Text layoutX="-131.0" layoutY="195.0" strokeType="OUTSIDE" strokeWidth="0.0" text="😎😎😎😎😎😎😎😎😎😎😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😎😎😎😎😎😎😎😎😎😎😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😎😎😎😎😎😎😎😎😎😎😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😎😎😎😎😎😎😎😎😎😎😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😎😎😎😎😎😎😎😎😎😎😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😎😎😎😎😎😎😎😎😎😎😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😎😎😎😎😎😎😎😎😎😎😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😎😎😎😎😎😎😎😎😎😎😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😎😎😎😎😎😎😎😎😎😎😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊😊" wrappingWidth="2736.0" />
+               </children>
+            </AnchorPane>
+         </content>
+      </Tab>
+      <Tab text="#4">
+        <content>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <Text layoutX="14.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="getSumsOfDie" />
+                  <TextField fx:id="getSumsOfDieFaces" layoutX="106.0" layoutY="10.0" onKeyReleased="#runGetSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="faces" />
+                  <TextField fx:id="getSumsOfDieDice" layoutX="167.0" layoutY="10.0" onKeyReleased="#runGetSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="dice" />
+                  <TextField fx:id="getSumsOfDieRolls" layoutX="234.0" layoutY="10.0" onKeyReleased="#runGetSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="rolls" />
+                  <Text fx:id="getSumsOfDieResult" layoutX="314.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
+                  <TextField fx:id="getMaxMinAvgOfGetSumsOfDieFaces" layoutX="194.0" layoutY="50.0" onKeyReleased="#runGetMaxMinAvgOfGetSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="faces" />
+                  <Text layoutX="14.0" layoutY="67.0" strokeType="OUTSIDE" strokeWidth="0.0" text="getMaxMinAvgOfGetSumsOfDie" />
+                  <TextField fx:id="getMaxMinAvgOfGetSumsOfDieDice" layoutX="255.0" layoutY="50.0" onKeyReleased="#runGetMaxMinAvgOfGetSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="dice" />
+                  <TextField fx:id="getMaxMinAvgOfGetSumsOfDieRolls" layoutX="322.0" layoutY="50.0" onKeyReleased="#runGetMaxMinAvgOfGetSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="rolls" />
+                  <Text fx:id="getMaxMinAvgOfGetSumsOfDieResult" layoutX="402.0" layoutY="67.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
+                  <TextField fx:id="getSumFrequencyFaces" layoutX="194.0" layoutY="105.0" onKeyReleased="#runGetSumFrequency" prefHeight="25.0" prefWidth="44.0" promptText="faces" />
+                  <Text layoutX="14.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="getSumFrequency" />
+                  <TextField fx:id="getSumFrequencyDice" layoutX="255.0" layoutY="105.0" onKeyReleased="#runGetSumFrequency" prefHeight="25.0" prefWidth="44.0" promptText="dice" />
+                  <TextField fx:id="getSumFrequencyRolls" layoutX="322.0" layoutY="105.0" onKeyReleased="#runGetSumFrequency" prefHeight="25.0" prefWidth="44.0" promptText="rolls" />
+                  <TextField fx:id="runGetWeightedSumsOfDieFaces" layoutX="194.0" layoutY="161.0" onKeyReleased="#runGetWeightedSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="faces" />
+                  <Text fx:id="getSumFrequencyResult" layoutX="402.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
+                  <Text layoutX="14.0" layoutY="178.0" strokeType="OUTSIDE" strokeWidth="0.0" text="getWeightedSumsOfDie" />
+                  <TextField fx:id="getWeightedSumsOfDieDice" layoutX="238.0" layoutY="161.0" onKeyReleased="#runGetWeightedSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="dice" />
+                  <TextField fx:id="getWeightedSumsOfDieRolls" layoutX="282.0" layoutY="161.0" onKeyReleased="#runGetWeightedSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="rolls" />
+                  <Text fx:id="getWeightedSumsOfDieResult" layoutX="402.0" layoutY="178.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
+                  <TextField fx:id="getWeightedSumsOfDieWeightedFace" layoutX="324.0" layoutY="161.0" onKeyReleased="#runGetWeightedSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="rolls" />
+               </children>
+            </AnchorPane>
+        </content>
+      </Tab>
+      <Tab text="5">
+         <content>
+            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+               <children>
+                  <TextField fx:id="isWordInThereWord" layoutX="105.0" layoutY="9.0" onKeyReleased="#runIsWordInThere" prefHeight="25.0" prefWidth="124.0" promptText="word" />
+                  <Text layoutX="14.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Is word in there?" />
+                  <Text fx:id="isWordInThereResult" layoutX="251.0" layoutY="26.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
+                  <TextField fx:id="positionOfWord" layoutX="104.0" layoutY="41.0" onKeyReleased="#runPositionOfWord" prefHeight="25.0" prefWidth="124.0" promptText="word" />
+                  <Text layoutX="13.0" layoutY="59.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Position of Word" />
+                  <Text fx:id="positionOfWordResult" layoutX="250.0" layoutY="58.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
+                  <ListView fx:id="words" layoutX="45.0" layoutY="107.0" prefHeight="227.0" prefWidth="258.0" />
+                  <TextField fx:id="wordToAdd" layoutX="85.0" layoutY="83.0" />
+                  <Button layoutX="233.0" layoutY="83.0" mnemonicParsing="false" onMouseReleased="#runAddWord" text="Add Item" />
+                  <TextField fx:id="searchPartialWordWord" layoutX="406.0" layoutY="10.0" onKeyReleased="#runSearchPartialWorld" prefHeight="25.0" prefWidth="124.0" promptText="word" />
+                  <Text layoutX="323.0" layoutY="26.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Search Partial" />
+                  <Line endX="-100.0" endY="350.0" layoutX="410.0" layoutY="13.0" startX="-100.0" />
+                  <ListView fx:id="partialWorldOutcome" layoutX="317.0" layoutY="106.0" prefHeight="227.0" prefWidth="258.0" />
                </children>
             </AnchorPane>
          </content>

@@ -2,20 +2,21 @@ package me.vehbi.loopsandarrays;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.text.Text;
+import me.vehbi.loopsandarrays.util.ArrayUtil;
 import me.vehbi.loopsandarrays.util.cipher.AtBash;
 import me.vehbi.loopsandarrays.util.cipher.Caesar;
+import me.vehbi.loopsandarrays.util.dice.Dice;
 import me.vehbi.loopsandarrays.util.math.Math;
 
 import java.util.Arrays;
 
 public class HelloController {
     public Text multiplesOfResult;
-    public TextField multiplesOfInput;
     public TextField getMultiplesOfNum;
     public TextField getMultiplesOfMax;
     public TextField isEvenNum;
@@ -26,7 +27,6 @@ public class HelloController {
     public TextField getPrimeFactorsNum;
     public Text getFactorialResult;
     public Text getPrimeFactorsResult;
-    public TextField isDivisible;
     public Text isDivisibleResult;
     public TextField isDivisibleNum1;
     public TextField isDivisibleNum2;
@@ -48,12 +48,36 @@ public class HelloController {
     public Text atbashEncodeResult;
     public TextField atbashDecodeData;
     public Text atbashDecodeResult;
-    @FXML
-    private Label welcomeText;
+    public TextField isWordInThereWord;
+    public Text isWordInThereResult;
+    public TextField positionOfWord;
+    public Text positionOfWordResult;
+    public TextField wordToAdd;
+    public ListView<String> words;
+    public TextField searchPartialWordWord;
+    public ListView<String> partialWorldOutcome;
+    public TextField getSumsOfDieFaces;
+    public TextField getSumsOfDieDice;
+    public TextField getSumsOfDieRolls;
+    public Text getSumsOfDieResult;
+    public TextField getMaxMinAvgOfGetSumsOfDieFaces;
+    public TextField getMaxMinAvgOfGetSumsOfDieDice;
+    public TextField getMaxMinAvgOfGetSumsOfDieRolls;
+    public Text getMaxMinAvgOfGetSumsOfDieResult;
+    public TextField getSumFrequencyFaces;
+    public TextField getSumFrequencyDice;
+    public TextField getSumFrequencyRolls;
+    public Text getSumFrequencyResult;
+    public TextField runGetWeightedSumsOfDieFaces;
+    public TextField getWeightedSumsOfDieDice;
+    public TextField getWeightedSumsOfDieRolls;
+    public Text getWeightedSumsOfDieResult;
+    public TextField getWeightedSumsOfDieWeightedFace;
 
     @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
+    private void initialize() {
+        System.out.println("Initializing");
+        words.getItems().addAll("hello", "world", "this", "is", "a", "test", "cortez", "john");
     }
 
     @FXML
@@ -204,6 +228,97 @@ public class HelloController {
             atbashEncodeResult.setText(AtBash.encode(data));
         } catch (Exception e) {
             atbashEncodeResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    public void runPositionOfWord(KeyEvent keyEvent) {
+        try {
+            String word = positionOfWord.getText();
+            String[] words = this.words.getItems().toArray(new String[0]);
+            positionOfWordResult.setText(String.valueOf(ArrayUtil.indexOf(words, word)));
+        } catch (Exception e) {
+            positionOfWordResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    public void runIsWordInThere(KeyEvent keyEvent) {
+        try {
+            String word = isWordInThereWord.getText();
+            String[] words = this.words.getItems().toArray(new String[0]);
+            isWordInThereResult.setText(String.valueOf(ArrayUtil.contains(words, word)));
+        } catch (Exception e) {
+            isWordInThereResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    public void runAddWord(MouseEvent mouseEvent) {
+        try {
+            String word = wordToAdd.getText();
+            words.getItems().add(word);
+        } catch (Exception e) {
+            words.getItems().add(e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+
+    }
+
+    public void runSearchPartialWorld(KeyEvent keyEvent) {
+        try {
+            String word = searchPartialWordWord.getText();
+            String[] words = this.words.getItems().toArray(new String[0]);
+            partialWorldOutcome.getItems().clear();
+            partialWorldOutcome.getItems().addAll(ArrayUtil.findPartial(words, word));
+        } catch (Exception e) {
+            partialWorldOutcome.getItems().add(e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    public void runGetSumsOfDie(KeyEvent keyEvent) {
+        try {
+            int faces = Integer.parseInt(getSumsOfDieFaces.getText());
+            int dice = Integer.parseInt(getSumsOfDieDice.getText());
+            int rolls = Integer.parseInt(getSumsOfDieRolls.getText());
+            int[] sums = Dice.getSumsOfDie(faces, dice, rolls);
+            getSumsOfDieResult.setText(Arrays.toString(sums));
+        } catch (Exception e) {
+            getSumsOfDieResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    public void runGetMaxMinAvgOfGetSumsOfDie(KeyEvent keyEvent) {
+        try {
+            int faces = Integer.parseInt(getMaxMinAvgOfGetSumsOfDieFaces.getText());
+            int dice = Integer.parseInt(getMaxMinAvgOfGetSumsOfDieDice.getText());
+            int rolls = Integer.parseInt(getMaxMinAvgOfGetSumsOfDieRolls.getText());
+            Dice.MaxMinAvg maxMinAvg = Dice.getMaxMinAvgOfGetSumsOfDie(faces, dice, rolls);
+            getMaxMinAvgOfGetSumsOfDieResult.setText(String.format(
+                    "Max: %s, Min: %s, Avg: %s", maxMinAvg.max(), maxMinAvg.min(), maxMinAvg.avg()));
+        } catch (Exception e) {
+            getMaxMinAvgOfGetSumsOfDieResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    public void runGetSumFrequency(KeyEvent keyEvent) {
+        try {
+            int faces = Integer.parseInt(getSumFrequencyFaces.getText());
+            int dice = Integer.parseInt(getSumFrequencyDice.getText());
+            int rolls = Integer.parseInt(getSumFrequencyRolls.getText());
+            int[] sumFrequency = Dice.getSumFrequency(faces, dice, rolls);
+            getSumFrequencyResult.setText(Arrays.toString(sumFrequency));
+        } catch (Exception e) {
+            getSumFrequencyResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+    }
+
+    public void runGetWeightedSumsOfDie(KeyEvent keyEvent) {
+        try {
+            int faces = Integer.parseInt(runGetWeightedSumsOfDieFaces.getText());
+            int dice = Integer.parseInt(getWeightedSumsOfDieDice.getText());
+            int rolls = Integer.parseInt(getWeightedSumsOfDieRolls.getText());
+            int weightedFace = Integer.parseInt(getWeightedSumsOfDieWeightedFace.getText());
+            int[] sums = Dice.getWeightedSumsOfDie(faces, dice, rolls, weightedFace);
+            getWeightedSumsOfDieResult.setText(Arrays.toString(sums));
+        } catch (Exception e) {
+            getWeightedSumsOfDieResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
         }
     }
 }
