@@ -16,63 +16,120 @@ import me.vehbi.loopsandarrays.util.math.Math;
 import java.util.Arrays;
 
 public class HelloController {
-    public Text multiplesOfResult;
-    public TextField getMultiplesOfNum;
-    public TextField getMultiplesOfMax;
-    public TextField isEvenNum;
-    public Text isEvenResult;
-    public TextField isOddNum;
-    public Text isOddResult;
-    public TextField getFactorialNum;
-    public TextField getPrimeFactorsNum;
-    public Text getFactorialResult;
-    public Text getPrimeFactorsResult;
-    public Text isDivisibleResult;
-    public TextField isDivisibleNum1;
-    public TextField isDivisibleNum2;
-    public TextField divideNum1;
-    public TextField divideNum2;
-    public Text divideResult;
-    public TextField gcfNum;
-    public Text gcfResult;
-    public TextField gcfNum2;
-    public TextField caesarEncodeData;
-    public TextField caesarEncodeShift;
-    public Text caesarEncodeResult;
-    public TextField caesarDecodeShift;
-    public TextField caesarDecodeData;
-    public Text caesarDecodeResult;
-    public ListView<String> caesarEncodeAllList;
-    public TextField caesarEncodeAllText;
-    public TextField atbashEncodeData;
-    public Text atbashEncodeResult;
-    public TextField atbashDecodeData;
-    public Text atbashDecodeResult;
-    public TextField isWordInThereWord;
-    public Text isWordInThereResult;
-    public TextField positionOfWord;
-    public Text positionOfWordResult;
-    public TextField wordToAdd;
-    public ListView<String> words;
-    public TextField searchPartialWordWord;
-    public ListView<String> partialWorldOutcome;
-    public TextField getSumsOfDieFaces;
-    public TextField getSumsOfDieDice;
-    public TextField getSumsOfDieRolls;
-    public Text getSumsOfDieResult;
-    public TextField getMaxMinAvgOfGetSumsOfDieFaces;
-    public TextField getMaxMinAvgOfGetSumsOfDieDice;
-    public TextField getMaxMinAvgOfGetSumsOfDieRolls;
-    public Text getMaxMinAvgOfGetSumsOfDieResult;
-    public TextField getSumFrequencyFaces;
-    public TextField getSumFrequencyDice;
-    public TextField getSumFrequencyRolls;
-    public Text getSumFrequencyResult;
-    public TextField runGetWeightedSumsOfDieFaces;
-    public TextField getWeightedSumsOfDieDice;
-    public TextField getWeightedSumsOfDieRolls;
-    public Text getWeightedSumsOfDieResult;
-    public TextField getWeightedSumsOfDieWeightedFace;
+    @FXML
+    private Text multiplesOfResult;
+    @FXML
+    private TextField getMultiplesOfNum;
+    @FXML
+    private TextField getMultiplesOfMax;
+    @FXML
+    private TextField isEvenNum;
+    @FXML
+    private Text isEvenResult;
+    @FXML
+    private TextField isOddNum;
+    @FXML
+    private Text isOddResult;
+    @FXML
+    private TextField getFactorialNum;
+    @FXML
+    private TextField getPrimeFactorsNum;
+    @FXML
+    private Text getFactorialResult;
+    @FXML
+    private Text getPrimeFactorsResult;
+    @FXML
+    private Text isDivisibleResult;
+    @FXML
+    private TextField isDivisibleNum1;
+    @FXML
+    private TextField isDivisibleNum2;
+    @FXML
+    private TextField divideNum1;
+    @FXML
+    private TextField divideNum2;
+    @FXML
+    private Text divideResult;
+    @FXML
+    private TextField gcfNum;
+    @FXML
+    private Text gcfResult;
+    @FXML
+    private TextField gcfNum2;
+    @FXML
+    private TextField caesarEncodeData;
+    @FXML
+    private TextField caesarEncodeShift;
+    @FXML
+    private Text caesarEncodeResult;
+    @FXML
+    private TextField caesarDecodeShift;
+    @FXML
+    private TextField caesarDecodeData;
+    @FXML
+    private Text caesarDecodeResult;
+    @FXML
+    private ListView<String> caesarEncodeAllList;
+    @FXML
+    private TextField caesarEncodeAllText;
+    @FXML
+    private TextField atbashEncodeData;
+    @FXML
+    private Text atbashEncodeResult;
+    @FXML
+    private TextField atbashDecodeData;
+    @FXML
+    private Text atbashDecodeResult;
+    @FXML
+    private TextField isWordInThereWord;
+    @FXML
+    private Text isWordInThereResult;
+    @FXML
+    private TextField positionOfWord;
+    @FXML
+    private Text positionOfWordResult;
+    @FXML
+    private TextField wordToAdd;
+    @FXML
+    private ListView<String> words;
+    @FXML
+    private TextField searchPartialWordWord;
+    @FXML
+    private ListView<String> partialWorldOutcome;
+    @FXML
+    private TextField getSumsOfDieFaces;
+    @FXML
+    private TextField getSumsOfDieDice;
+    @FXML
+    private TextField getSumsOfDieRolls;
+    @FXML
+    private Text getSumsOfDieResult;
+    @FXML
+    private TextField getMaxMinAvgOfGetSumsOfDieFaces;
+    @FXML
+    private TextField getMaxMinAvgOfGetSumsOfDieDice;
+    @FXML
+    private TextField getMaxMinAvgOfGetSumsOfDieRolls;
+    @FXML
+    private Text getMaxMinAvgOfGetSumsOfDieResult;
+    @FXML
+    private TextField getSumFrequencyFaces;
+    @FXML
+    private TextField getSumFrequencyDice;
+    @FXML
+    private TextField getSumFrequencyRolls;
+    @FXML
+    private Text getSumFrequencyResult;
+    @FXML
+    private TextField runGetWeightedSumsOfDieFaces;
+    @FXML
+    private TextField getWeightedSumsOfDieDice;
+    @FXML
+    private TextField getWeightedSumsOfDieRolls;
+    @FXML
+    private Text getWeightedSumsOfDieResult;
+    @FXML
+    private TextField getWeightedSumsOfDieWeightedFace;
 
     @FXML
     private void initialize() {
@@ -81,7 +138,7 @@ public class HelloController {
     }
 
     @FXML
-    public void runMultiplesOf() {
+    private void runMultiplesOf() {
         System.out.println("Running runMulltiplesof");
         try {
             int num = Integer.parseInt(getMultiplesOfNum.getText());
@@ -93,8 +150,8 @@ public class HelloController {
         }
 
     }
-
-    public void runIsOdd(KeyEvent keyEvent) {
+    @FXML
+    private void runIsOdd() {
         try {
             int num = Integer.parseInt(isOddNum.getText());
             isOddResult.setText(String.valueOf(Math.isOdd(num)));
@@ -103,7 +160,8 @@ public class HelloController {
         }
     }
 
-    public void runIsEven(KeyEvent keyEvent) {
+    @FXML
+    private void runIsEven() {
         try {
             int num = Integer.parseInt(isEvenNum.getText());
             isEvenResult.setText(String.valueOf(Math.isEven(num)));
@@ -111,8 +169,8 @@ public class HelloController {
             isEvenResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
         }
     }
-
-    public void runGetFactorial(KeyEvent keyEvent) {
+    @FXML
+    private void runGetFactorial() {
         try {
             int num = Integer.parseInt(getFactorialNum.getText());
             getFactorialResult.setText(String.valueOf(Math.getFactorial(num)));
@@ -121,7 +179,8 @@ public class HelloController {
         }
     }
 
-    public void runGetPrimeFactors(KeyEvent keyEvent) {
+    @FXML
+    private void runGetPrimeFactors() {
         try {
             int num = Integer.parseInt(getPrimeFactorsNum.getText());
             getPrimeFactorsResult.setText(String.valueOf(Math.getPrimeFactors(num)));
@@ -130,7 +189,8 @@ public class HelloController {
         }
     }
 
-    public void runIsDivisibleNum(KeyEvent keyEvent) {
+    @FXML
+    private void runIsDivisibleNum() {
         try {
             int n1 = Integer.parseInt(isDivisibleNum1.getText());
             int n2 = Integer.parseInt(isDivisibleNum2.getText());
@@ -140,7 +200,8 @@ public class HelloController {
         }
     }
 
-    public void runDivideDecimal(ActionEvent actionEvent) {
+    @FXML
+    private void runDivideDecimal() {
         try {
             int n1 = Integer.parseInt(divideNum1.getText());
             int n2 = Integer.parseInt(divideNum2.getText());
@@ -150,7 +211,8 @@ public class HelloController {
         }
     }
 
-    public void runDivideReducedProperFraction(ActionEvent actionEvent) {
+    @FXML
+    private void runDivideReducedProperFraction() {
         try {
             int n1 = Integer.parseInt(divideNum1.getText());
             int n2 = Integer.parseInt(divideNum2.getText());
@@ -160,7 +222,8 @@ public class HelloController {
         }
     }
 
-    public void runDivideReducedImproperFraction(ActionEvent actionEvent) {
+    @FXML
+    private void runDivideReducedImproperFraction() {
         try {
             int n1 = Integer.parseInt(divideNum1.getText());
             int n2 = Integer.parseInt(divideNum2.getText());
@@ -170,7 +233,8 @@ public class HelloController {
         }
     }
 
-    public void runGcf(KeyEvent keyEvent) {
+    @FXML
+    private void runGcf() {
         try {
             int n1 = Integer.parseInt(gcfNum.getText());
             int n2 = Integer.parseInt(gcfNum2.getText());
@@ -180,7 +244,8 @@ public class HelloController {
         }
     }
 
-    public void runCaesarEncode(KeyEvent keyEvent) {
+    @FXML
+    private void runCaesarEncode() {
         try {
             String data = caesarEncodeData.getText();
             int shift = Integer.parseInt(caesarEncodeShift.getText());
@@ -190,7 +255,8 @@ public class HelloController {
         }
     }
 
-    public void runCaesarDecode(KeyEvent keyEvent) {
+    @FXML
+    private void runCaesarDecode() {
         try {
             String data = caesarDecodeData.getText();
             int shift = Integer.parseInt(caesarDecodeShift.getText());
@@ -200,7 +266,8 @@ public class HelloController {
         }
     }
 
-    public void runCaesarEncodeAll(KeyEvent keyEvent) {
+    @FXML
+    private void runCaesarEncodeAll() {
         try {
             String data = caesarEncodeAllText.getText();
             caesarEncodeAllList.getItems().clear();
@@ -213,7 +280,8 @@ public class HelloController {
         }
     }
 
-    public void runAtbashDecode(KeyEvent keyEvent) {
+    @FXML
+    private void runAtbashDecode() {
         try {
             String data = atbashDecodeData.getText();
             atbashDecodeResult.setText(AtBash.decode(data));
@@ -222,7 +290,8 @@ public class HelloController {
         }
     }
 
-    public void runAtbashEncode(KeyEvent keyEvent) {
+    @FXML
+    private void runAtbashEncode() {
         try {
             String data = atbashEncodeData.getText();
             atbashEncodeResult.setText(AtBash.encode(data));
@@ -231,7 +300,8 @@ public class HelloController {
         }
     }
 
-    public void runPositionOfWord(KeyEvent keyEvent) {
+    @FXML
+    private void runPositionOfWord() {
         try {
             String word = positionOfWord.getText();
             String[] words = this.words.getItems().toArray(new String[0]);
@@ -241,7 +311,8 @@ public class HelloController {
         }
     }
 
-    public void runIsWordInThere(KeyEvent keyEvent) {
+    @FXML
+    private void runIsWordInThere() {
         try {
             String word = isWordInThereWord.getText();
             String[] words = this.words.getItems().toArray(new String[0]);
@@ -251,7 +322,8 @@ public class HelloController {
         }
     }
 
-    public void runAddWord(MouseEvent mouseEvent) {
+    @FXML
+    private void runAddWord() {
         try {
             String word = wordToAdd.getText();
             words.getItems().add(word);
@@ -261,7 +333,8 @@ public class HelloController {
 
     }
 
-    public void runSearchPartialWorld(KeyEvent keyEvent) {
+    @FXML
+    private void runSearchPartialWorld() {
         try {
             String word = searchPartialWordWord.getText();
             String[] words = this.words.getItems().toArray(new String[0]);
@@ -272,7 +345,8 @@ public class HelloController {
         }
     }
 
-    public void runGetSumsOfDie(KeyEvent keyEvent) {
+    @FXML
+    private void runGetSumsOfDie() {
         try {
             int faces = Integer.parseInt(getSumsOfDieFaces.getText());
             int dice = Integer.parseInt(getSumsOfDieDice.getText());
@@ -284,7 +358,8 @@ public class HelloController {
         }
     }
 
-    public void runGetMaxMinAvgOfGetSumsOfDie(KeyEvent keyEvent) {
+    @FXML
+    private void runGetMaxMinAvgOfGetSumsOfDie() {
         try {
             int faces = Integer.parseInt(getMaxMinAvgOfGetSumsOfDieFaces.getText());
             int dice = Integer.parseInt(getMaxMinAvgOfGetSumsOfDieDice.getText());
@@ -297,7 +372,8 @@ public class HelloController {
         }
     }
 
-    public void runGetSumFrequency(KeyEvent keyEvent) {
+    @FXML
+    private void runGetSumFrequency() {
         try {
             int faces = Integer.parseInt(getSumFrequencyFaces.getText());
             int dice = Integer.parseInt(getSumFrequencyDice.getText());
@@ -309,7 +385,8 @@ public class HelloController {
         }
     }
 
-    public void runGetWeightedSumsOfDie(KeyEvent keyEvent) {
+    @FXML
+    private void runGetWeightedSumsOfDie() {
         try {
             int faces = Integer.parseInt(runGetWeightedSumsOfDieFaces.getText());
             int dice = Integer.parseInt(getWeightedSumsOfDieDice.getText());
