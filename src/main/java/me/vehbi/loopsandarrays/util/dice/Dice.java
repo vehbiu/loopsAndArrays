@@ -1,5 +1,7 @@
 package me.vehbi.loopsandarrays.util.dice;
 
+import me.vehbi.loopsandarrays.util.ArrayUtil;
+
 import java.util.Arrays;
 import java.util.stream.IntStream;
 
@@ -39,15 +41,20 @@ public final class Dice {
         return new MaxMinAvg(max, min, avg);
     }
 
+    /**
+     * Get the frequency of each sum, ex: if 2 dice and 6 faces, it will return 2-12
+     * @param faces number of faces on the die
+     * @param dice number of dice
+     * @param rolls number of rolls
+     * @return int[] of sums and their frequency
+     */
     public static int[] getSumFrequency(int faces, int dice, int rolls) {
-        int[] sumFrequency = new int[faces * dice + 1];
         int[] sums = getSumsOfDie(faces, dice, rolls);
-
-        for (int sum: sums) {
-            sumFrequency[sum]++;
+        int[] frequency = new int[dice * faces];
+        for (int sum : sums) {
+            frequency[sum - 1]++;
         }
-
-        return Arrays.copyOfRange(sumFrequency, 1, sumFrequency.length);
+        return frequency;
     }
 
     public static int[] getWeightedSumsOfDie(int faces, int dice, int rolls, int weightedFace) {
