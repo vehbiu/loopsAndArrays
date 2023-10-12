@@ -9,7 +9,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Text?>
 
-<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/20.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.vehbi.loopsandarrays.HelloController">
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="me.vehbi.loopsandarrays.HelloController">
   <tabs>
     <Tab text="#1">
       <content>
@@ -111,10 +111,10 @@
                   <TextField fx:id="runGetWeightedSumsOfDieFaces" layoutX="194.0" layoutY="161.0" onKeyReleased="#runGetWeightedSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="faces" />
                   <Text fx:id="getSumFrequencyResult" layoutX="402.0" layoutY="122.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
                   <Text layoutX="14.0" layoutY="178.0" strokeType="OUTSIDE" strokeWidth="0.0" text="getWeightedSumsOfDie" />
-                  <TextField fx:id="getWeightedSumsOfDieDice" layoutX="238.0" layoutY="161.0" onKeyReleased="#runGetWeightedSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="dice" />
-                  <TextField fx:id="getWeightedSumsOfDieRolls" layoutX="282.0" layoutY="161.0" onKeyReleased="#runGetWeightedSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="rolls" />
-                  <Text fx:id="getWeightedSumsOfDieResult" layoutX="402.0" layoutY="178.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
-                  <TextField fx:id="getWeightedSumsOfDieWeightedFace" layoutX="324.0" layoutY="161.0" onKeyReleased="#runGetWeightedSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="rolls" />
+                  <TextField fx:id="getWeightedSumsOfDieRRolls" layoutX="238.0" layoutY="161.0" onKeyReleased="#runGetWeightedSumsOfDie" prefHeight="25.0" prefWidth="44.0" promptText="dice" />
+                  <TextField fx:id="getWeightedSumsOfDieProbOfWeightedFace" layoutX="282.0" layoutY="161.0" onKeyReleased="#runGetWeightedSumsOfDie" prefHeight="25.0" prefWidth="90.0" promptText="probofWeighted" />
+                  <Text fx:id="getWeightedSumsOfDieResult" layoutX="434.0" layoutY="178.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Result" />
+                  <TextField fx:id="getWeightedSumsOfDieWeightedFace" layoutX="372.0" layoutY="161.0" onKeyReleased="#runGetWeightedSumsOfDie" prefHeight="25.0" prefWidth="46.0" promptText="wieghtedFace" />
                </children>
             </AnchorPane>
         </content>

@@ -50,28 +50,31 @@ public final class Dice {
      */
     public static int[] getSumFrequency(int faces, int dice, int rolls) {
         int[] sums = getSumsOfDie(faces, dice, rolls);
-        int[] frequency = new int[dice * faces];
+        int[] freq = new int[(faces * dice) - dice + 1];
         for (int sum : sums) {
-            frequency[sum - 1]++;
+            freq[sum - dice]++;
         }
-        return frequency;
+        return freq;
+
     }
 
-    public static int[] getWeightedSumsOfDie(int faces, int dice, int rolls, int weightedFace) {
+    /* run die with one weighted side */
+    public static int[] getWeightedSumOfDie(int faces, int rolls, double probOfWeighted, int weightedFace) {
         int[] sums = new int[rolls];
         for (int i = 0; i < rolls; i++) {
             int sum = 0;
-            for (int j = 0; j < dice; j++) {
-                if (j == 0) {
-                    /* weighted */
-                    sum += (int) (Math.random() * weightedFace) + 1;
-                    continue;
+            for (int j = 0; j < faces; j++) {
+                if (Math.random() < probOfWeighted) {
+                    /* weighted side */
+                    sum += weightedFace;
+                } else {
+                    sum += (int) (Math.random() * faces) + 1;
                 }
-                sum += (int) (Math.random() * faces) + 1;
             }
             sums[i] = sum;
         }
         return sums;
     }
+
 
 }

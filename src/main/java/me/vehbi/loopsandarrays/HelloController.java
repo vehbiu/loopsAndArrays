@@ -14,6 +14,10 @@ import java.util.Arrays;
 
 public class HelloController {
     @FXML
+    private TextField getWeightedSumsOfDieRRolls;
+    @FXML
+    private TextField getWeightedSumsOfDieProbOfWeightedFace;
+    @FXML
     private Text multiplesOfResult;
     @FXML
     private TextField getMultiplesOfNum;
@@ -119,10 +123,6 @@ public class HelloController {
     private Text getSumFrequencyResult;
     @FXML
     private TextField runGetWeightedSumsOfDieFaces;
-    @FXML
-    private TextField getWeightedSumsOfDieDice;
-    @FXML
-    private TextField getWeightedSumsOfDieRolls;
     @FXML
     private Text getWeightedSumsOfDieResult;
     @FXML
@@ -386,10 +386,10 @@ public class HelloController {
     private void runGetWeightedSumsOfDie() {
         try {
             int faces = Integer.parseInt(runGetWeightedSumsOfDieFaces.getText());
-            int dice = Integer.parseInt(getWeightedSumsOfDieDice.getText());
-            int rolls = Integer.parseInt(getWeightedSumsOfDieRolls.getText());
+            int rolls = Integer.parseInt(getWeightedSumsOfDieRRolls.getText());
             int weightedFace = Integer.parseInt(getWeightedSumsOfDieWeightedFace.getText());
-            int[] sums = Dice.getWeightedSumsOfDie(faces, dice, rolls, weightedFace);
+            double probOfWeightedFace = Double.parseDouble(getWeightedSumsOfDieProbOfWeightedFace.getText());
+            int[] sums = Dice.getWeightedSumOfDie(faces, rolls, probOfWeightedFace, weightedFace);
             getWeightedSumsOfDieResult.setText(Arrays.toString(sums));
         } catch (Exception e) {
             getWeightedSumsOfDieResult.setText(e.getClass().getSimpleName() + ": " + e.getMessage());
